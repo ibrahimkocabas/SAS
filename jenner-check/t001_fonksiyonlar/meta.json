@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_fonksiyonlar",
+  "source_file": "fonksiyonlar.sas",
+  "source_blob_sha": "b9a58ad5da749c74f73c27feb3f65765ca0973df",
+  "source_commit": "05649cd5ebf9e609009da5fe633c2e848a96420a",
+  "notes": "Numeric, character, conversion and date functions on sashelp.baseball; script unmodified"
+}

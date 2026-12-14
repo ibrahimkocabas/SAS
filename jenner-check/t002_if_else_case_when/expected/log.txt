@@ -1,0 +1,48 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /* If-Else */
+4
+5          /* WORK kütüphanesi içerisine bir tablo tanımlıyoruz ve SASHELP içindeki Baseball veri setini
+6          kullanarak pozisyon ve maaş bilgilerini alarak if ile koşulu belirterek salary2 adında yeni bir kolon
+7          oluşturmasını yapıyoruz. else durumunda ise if şartı sağlanmadığında ki koşulu gerçekleştirir.
+8          Birden fazla if koşuluda kullanabiliriz.
+9          */
+10
+11         data work.baseball_if;
+12         set SASHELP.baseball(keep= position salary);
+13         if position = 'C' then salary2 = salary + 10;
+14         if position = '1B' then salary2 = salary + 20
+15         else salary2 = salary;
+16         run;
+
+NOTE: There were 68 observations read from the data set SASHELP.BASEBALL.
+NOTE: The data set WORK.BASEBALL_IF has 68 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+17
+18
+19         /* SQL ile If Kullanımı (Case When) */
+20
+21         proc sql;
+22         create table work.baseball_sql as
+23         select position,salary,
+24         case when position = 'C' then salary+10
+25         when position = '1B' then salary+20
+26         else salary end as Salary2
+27         from sashelp.baseball;
+NOTE: Table WORK.BASEBALL_SQL created, with 68 rows and 3 columns.
+28         quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+29
+30         /* SQL'de if durum case-when haline dönüşmektedir.Koşul ifadelerini case ile başlayıp end ile
+31         bitiriyoruz ve koşul durumlarını when sonrasında yazıyoruz.
+32         */
+33

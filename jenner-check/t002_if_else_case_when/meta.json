@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_if_else_case_when",
+  "source_file": "if_else_case_when.sas",
+  "source_blob_sha": "3c77360885606dc63f4b702404a2539ac152286c",
+  "source_commit": "05649cd5ebf9e609009da5fe633c2e848a96420a",
+  "notes": "IF/ELSE and SQL CASE WHEN on sashelp.baseball; script unmodified"
+}

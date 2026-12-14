@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-14T21:58:34.570215Z",
+  "_captured_run_id": "r_d041d3eaa64c4d16983270e77a6a5345",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.ORNEK_TABLO has 68 observations and 3 variables.",
+    "NOTE: The data set WORK.ORNEK_TABLO2 has 68 observations and 5 variables.",
+    "NOTE: The data set WORK.ORNEK_TABLO2 has 68 observations and 5 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

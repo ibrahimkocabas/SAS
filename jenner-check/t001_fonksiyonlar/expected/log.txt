@@ -1,0 +1,228 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /* FONKSİYONLAR */
+4
+5          * 3 kolondan oluşan bir tablo oluşturuyoruz.;
+6          data work.ornek_tablo;
+7          set sashelp.baseball(keep= Team Salary nAtBat);
+8          rename Team = Takim;
+9          rename Salary = Maas;
+10         rename nAtBat = Deger;
+11         run;
+
+NOTE: There were 68 observations read from the data set SASHELP.BASEBALL.
+NOTE: The data set WORK.ORNEK_TABLO has 68 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+12
+13         * Nümerik Fonksiyonlar;
+14
+15         /* SUM (Toplama-Çıkarma) */
+16         data work.ornek_tablo2;
+17         set work.ornek_tablo;
+18         Maas_Deger = sum(Maas,Deger);
+19         Maas_Deger_Cikar = sum(Maas, -Deger);
+20         run;
+
+NOTE: There were 68 observations read from the data set WORK.ORNEK_TABLO.
+NOTE: The data set WORK.ORNEK_TABLO2 has 68 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+21
+22         * If örnekli kullanım;
+23         data work.ornek_tablo2;
+24         set work.ornek_tablo;
+25         Maas_Deger = sum(Maas,Deger);
+26         if Maas ne . then Maas_Deger_Cikar = sum(Maas, -Deger);
+27         if Maas_Deger_Cikar < 0 then Maas_Deger_Cikar = 0;
+28         run;
+
+NOTE: There were 68 observations read from the data set WORK.ORNEK_TABLO.
+NOTE: The data set WORK.ORNEK_TABLO2 has 68 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+29
+30         /* Min-Max-Divide Kullanımı */
+31         data work.ornek_tablo2;
+32         set work.ornek_tablo;
+33         Maas_Deger = sum(Maas,Deger);
+34         if Maas ne . then Maas_Deger_Cikar = sum(Maas, -Deger);
+35         if Maas_Deger_Cikar < 0 then Maas_Deger_Cikar = 0;
+36
+37         Minumum = min(Maas, Deger);
+38         Maksimum = max(Maas, Deger);
+39         Maas_Yuzde = divide(Maas, 100);
+40         run;
+
+NOTE: There were 68 observations read from the data set WORK.ORNEK_TABLO.
+NOTE: The data set WORK.ORNEK_TABLO2 has 68 observations and 8 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+41
+42
+43         * Karakter Fonksiyonlar;
+44
+45         /* catx() fonksiyonu iki veya daha fazla kelimeyi birleştirmeye yaramaktadır. catx() içerisine
+46         birleştirmenin nasıl yapılacağını ve hangi kısımların kullanıcılacağı belirtilmektedir.
+47         */
+48
+49         data work.ornek_tablo3;
+50         set work.ornek_tablo;
+51         Takim_Adlari = catx("_","Takim",Takim);
+52         Tum_Veri = catx(" ", Takim, Maas, Deger);
+53         run;
+
+NOTE: There were 68 observations read from the data set WORK.ORNEK_TABLO.
+NOTE: The data set WORK.ORNEK_TABLO3 has 68 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+54
+55         /* substr() fonksiyonu bir karakter alanı içindeki belli bir alanı almaya yaramaktadır.
+56         İlk olarak hangi alanda işlem yapılacağını sonra ise seçilecek alanın hangi karakterden
+57         başlayıp nerde biteceği belirtilmektedir. */
+58
+59         data work.ornek_tablo3;
+60         set work.ornek_tablo;
+61         Takim_Kisaltmasi = substr(Takim,1,3);
+62         run;
+
+NOTE: There were 68 observations read from the data set WORK.ORNEK_TABLO.
+NOTE: The data set WORK.ORNEK_TABLO3 has 68 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+63
+64         *******************************************************************;
+65
+66         data work.ornek_tablo3;
+67         set work.ornek_tablo;
+68         Takim_Adlari = catx(":","Takim",Takim);
+69         Yeni_Takim = substr(Takim_Adlari,7);
+70         run;
+
+NOTE: There were 68 observations read from the data set WORK.ORNEK_TABLO.
+NOTE: The data set WORK.ORNEK_TABLO3 has 68 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+71
+72
+73         * Karakter-Nümerik Çevirme Fonksiyonları;
+74
+75         /* put: Nümerik bir alanı karakter yapmaya, input: karakter olan bir alanı nümerik
+76         yapmaya yaramaktadır.
+77         */
+78
+79         data work.ornek_tablo4;
+80         set work.ornek_tablo;
+81         Maas_Character = put(Maas, 8.2);
+82         Maas_Numeric = input(Maas_Character,8.);
+83         run;
+
+NOTE: There were 68 observations read from the data set WORK.ORNEK_TABLO.
+NOTE: The data set WORK.ORNEK_TABLO4 has 68 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+84
+85         /* Yukarıdaki alanda put içerisine nümerikten karaktere, input içerisine  karakterden nümeriğe
+86         çevireceğimiz alanı, kaç karakter olacağını ve . ifadesinden sonra ilave olarak kaç karakter
+87         daha gösterileceğini belirtiyoruz.
+88         */
+89
+90
+91         * Tarih Fonksiyonları;
+92
+93         data work.tarih_tablosu;
+94         Tarih = '01JAN2020';
+95
+96         Tarih_Numeric = input(Tarih,date9.);
+97         format Tarih_Numeric date9.;
+98         format Tarih_Numeric ddmmyy10.;
+99         format Tarih_Numeric ddmmyyp10.;
+100
+101        run;
+
+NOTE: The data set WORK.TARIH_TABLOSU has 1 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+102
+103        /* Şimdi öncelikle tarih alanı ile ilgili bir işlem yapabilmek için alanın tarih formatında olması
+104        gerekmektedir.Tarih formatı dediğimiz ise SAS'taki nümerik formattır.Bu yüzden karakter olan alanı
+105        input fonksiyonu ile nümeriğe çevirmemiz gerekmektedir.Çevirme işleminden sonra sonuç bize nümerik
+106        olarak arka planda bir değer göstericektir.Bu değeri biz görüntülerken format fonksiyonu ve
+107        farklı tarih dönüşümleri kullanarak tarihe çevireceğiz.
+108        */
+109
+110
+111        * intnx: Gün,Ay,Yıl Eklemesi ve Çıkarması;
+112
+113        data work.tarih_tablosu;
+114        Tarih = '01JAN2020';
+115        Tarih_Nm = input(Tarih,date9.);
+116        format Tarih_Nm ddmmyyp10.;
+117
+118        Tarih_Ekleme = intnx('month',Tarih_Nm,1);
+119        format Tarih_Ekleme ddmmyyp10.;
+120
+121        Tarih_Cikarma = intnx('month',Tarih_Nm,-3);
+122        format Tarih_Cikarma ddmmyyp10.;
+123
+124
+125        * intck : İki Tarih Arası Çıkarma;
+126
+127        data work.tarih_tablosu;
+
+NOTE: The data set WORK.TARIH_TABLOSU has 1 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+128        Tarih = '01JAN2020';
+129        Tarih_Nm = input(Tarih,date9.);
+130        format Tarih_Nm ddmmyyp10.;
+131
+132        Tarih_Ekleme = intnx('month',Tarih_Nm,1);
+133        format Tarih_Ekleme ddmmyyp10.;
+134
+135        Tarih_Cikarma = intnx('month',Tarih_Nm,-3);
+136        format Tarih_Cikarma ddmmyyp10.;
+137
+138        Tarih_Fark = intck('day',Tarih_Ekleme,Tarih_Cikarma);
+139
+140        run;
+
+NOTE: The data set WORK.TARIH_TABLOSU has 1 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+141
+142
